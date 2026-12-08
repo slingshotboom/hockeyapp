@@ -1,6 +1,6 @@
-:root{--ice:#EAF3F9;--white:#fff;--ink:#0E2038;--muted:#4C6078;--line:#C4D5E3;--blue:#1D4E9E;--on-blue:#fff;--pick:#D8E7FA;--red:#C62834;--puck:#0E1A28;
+/* Visby Romas färger: svart, guld och silver */
+:root{color-scheme:dark;--ice:#000;--white:#1B1C1F;--ink:#fff;--muted:#C5CBD3;--line:#6F7680;--blue:#EDB72E;--on-blue:#000;--pick:#EDB72E;--red:#FF9C92;--gold:#EDB72E;--silver:#C5CBD3;
 --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ice:#0B1826;--white:#14273A;--ink:#EAF2F9;--muted:#A3B6C9;--line:#2C455E;--blue:#82AEF5;--on-blue:#08182B;--pick:#213F66;--red:#F0626C;--puck:#F4F8FB}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--ice);color:var(--ink);font:500 18px/1.4 var(--body);-webkit-text-size-adjust:100%}
 h1{font:700 clamp(34px,10vw,48px)/1.04 var(--display);margin:0;text-wrap:balance}h1:focus{outline:0}
@@ -8,6 +8,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn{border:0;border-radius:14px;background:var(--blue);color:var(--on-blue);font:700 24px/1 var(--display);min-height:60px;padding:0 26px}
 .btn:disabled{opacity:.6}.btn.quiet{background:none;color:var(--blue)}
-.note{background:#FFE08A;color:#3A2C00;padding:8px 16px;font-size:15px;text-align:center}
+.note{background:var(--silver);color:#000;padding:8px 16px;font-size:15px;text-align:center}
 .err{color:var(--red);font-weight:600;margin:0}
 .muted{color:var(--muted);margin:0}
+/* ränderna från en hockeystrumpa */
+.stripes{height:22px;flex:none;background:linear-gradient(var(--gold) 0 12px,#000 12px 16px,var(--silver) 16px)}
+::placeholder{color:var(--silver);opacity:.8}
