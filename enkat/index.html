@@ -4,20 +4,17 @@
 <meta name="theme-color" content="#F3F5F8"><meta name="robots" content="noindex"><title>Team 15 Spelarenkät</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
-<link rel="stylesheet" href="stil.css?v=8">
+<link rel="stylesheet" href="stil.css?v=9">
 <style>
 body{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
-main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
-.rink{position:relative;height:40px;border:2px solid var(--silver);border-radius:20px;background:#fff;overflow:hidden;flex:none}
-.rink i{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--silver)}
-.rink i.mid{background:var(--gold)}
-.goal{position:absolute;right:14px;top:7px;width:18px;height:22px;border:3px solid var(--blue);border-left:0;border-radius:0 7px 7px 0}
-.puck{position:absolute;top:10px;left:16px;width:24px;height:16px;border-radius:50%;background:var(--blue);transition:left .45s cubic-bezier(.2,.8,.3,1)}
-.slide{flex:1;display:flex;flex-direction:column;gap:20px}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:16px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.rink{flex:none}.rink svg{display:block;width:100%;height:auto}
+#puck{transform:translate(62px,50px);transition:transform .6s cubic-bezier(.15,.75,.25,1)}
+.slide{flex:1;display:flex;flex-direction:column;gap:14px}
 .slide.fwd{animation:fwd .25s ease-out}.slide.back{animation:back .25s ease-out}
 @keyframes fwd{from{transform:translateX(40px);opacity:0}}@keyframes back{from{transform:translateX(-40px);opacity:0}}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 16px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--white);font-weight:600;font-size:19px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:6px 16px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--white);font-weight:600;font-size:19px}
 .opt[aria-pressed=true]{background:var(--gold);border-color:var(--blue)}
 .opt svg{width:40px;height:40px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .tick{margin-left:auto;width:26px;height:26px;border:2px solid var(--line);border-radius:50%;flex:none;display:grid;place-items:center;color:transparent;font-size:16px;line-height:1}
@@ -33,8 +30,26 @@ textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:
 </style></head><body>
 <div class="note" id="test" hidden>Testläge: svaren sparas bara på den här enheten.</div>
 <div class="stripes" id="top"></div>
-<main><div class="rink" id="rink" role="progressbar" aria-label="Så långt har du kommit" aria-valuemin="0"><i style="left:33%"></i><i class="mid" style="left:50%"></i><i style="left:67%"></i><span class="goal"></span><span class="puck" id="puck"></span></div><div id="app" style="display:contents"></div></main><div class="bottom"></div>
-<script src="fragor.js?v=8"></script>
+<main><div class="rink" id="rink" role="progressbar" aria-label="Så långt har du kommit" aria-valuemin="0"><svg viewBox="0 0 420 100" aria-hidden="true"><defs>
+<linearGradient id="is" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#F1F8FC"/><stop offset="1" stop-color="#DCEAF3"/></linearGradient>
+<linearGradient id="spar"><stop stop-color="#7FA3BD" stop-opacity="0"/><stop offset="1" stop-color="#7FA3BD" stop-opacity=".55"/></linearGradient>
+<linearGradient id="sida"><stop stop-color="#111"/><stop offset=".35" stop-color="#4A4D52"/><stop offset=".6" stop-color="#1A1B1D"/><stop offset="1" stop-color="#000"/></linearGradient>
+<radialGradient id="topp" cx=".35" cy=".3" r=".9"><stop stop-color="#5B5F66"/><stop offset=".6" stop-color="#2A2C30"/><stop offset="1" stop-color="#1A1B1D"/></radialGradient>
+<pattern id="nat" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#68788A" stroke-width=".6"/></pattern>
+<clipPath id="sarg"><rect x="6" y="6" width="408" height="88" rx="34"/></clipPath></defs>
+<rect x="1.5" y="1.5" width="417" height="97" rx="38" fill="#fff" stroke="#8C99AD" stroke-width="2"/>
+<g clip-path="url(#sarg)"><rect width="420" height="100" fill="url(#is)"/>
+<g fill="none" stroke="#B9D2E2" stroke-width=".8" stroke-linecap="round"><path d="M55 20q40 14 70 4M110 84q30-16 64-6M180 18q24 12 60 2M232 82q30-12 58 2M290 34q16 18 46 14M60 62q26 12 54-2M186 64q18 8 44-4M130 42q18-10 40 0"/></g>
+<g stroke="#D3222F" stroke-width="1.6"><path d="M40 0V100M380 0V100"/></g>
+<g stroke="#1F57B5" stroke-width="6"><path d="M150 0V100M270 0V100"/></g>
+<path d="M210 0V100" stroke="#D3222F" stroke-width="5"/><path d="M210 0V100" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/>
+<g fill="none" stroke="#D3222F" stroke-width="1.2"><circle cx="88" cy="27" r="15"/><path d="M84 9v4M92 9v4M84 41v4M92 41v4"/><circle cx="88" cy="73" r="15"/><path d="M84 55v4M92 55v4M84 87v4M92 87v4"/><circle cx="332" cy="27" r="15"/><path d="M328 9v4M336 9v4M328 41v4M336 41v4"/><circle cx="332" cy="73" r="15"/><path d="M328 55v4M336 55v4M328 87v4M336 87v4"/></g><circle cx="210" cy="50" r="19" fill="none" stroke="#1F57B5" stroke-width="1.4"/><circle cx="210" cy="50" r="2.6" fill="#1F57B5"/><g fill="#D3222F"><circle cx="88" cy="27" r="2.4"/><circle cx="88" cy="73" r="2.4"/><circle cx="164" cy="27" r="2.4"/><circle cx="164" cy="73" r="2.4"/><circle cx="256" cy="27" r="2.4"/><circle cx="256" cy="73" r="2.4"/><circle cx="332" cy="27" r="2.4"/><circle cx="332" cy="73" r="2.4"/></g>
+<path d="M380 34A17 16 0 0 0 380 66Z" fill="#A9D8F2" stroke="#D3222F" stroke-width="1.2"/><g transform="translate(420)scale(-1 1)"><path d="M380 34A17 16 0 0 0 380 66Z" fill="#A9D8F2" stroke="#D3222F" stroke-width="1.2"/></g><g transform="translate(420)scale(-1 1)"><path d="M380 36H391Q399 38 399 50T391 64H380" fill="url(#nat)" stroke="#D3222F" stroke-width="2.6" stroke-linejoin="round"/><circle cx="380" cy="36" r="2" fill="#A81722"/><circle cx="380" cy="64" r="2" fill="#A81722"/></g>
+<g id="puck"><rect x="-58" y="-2.5" width="56" height="6" rx="3" fill="url(#spar)"/><ellipse cx="2" cy="6" rx="13" ry="6" fill="#0A214C" opacity=".22"/><path d="M-11-2V3A11 6.2 0 0 0 11 3V-2Z" fill="url(#sida)"/><path d="M10.8 0.1v3.6M10.0 1.4v3.6M8.7 2.6v3.6M6.9 3.6v3.6M4.8 4.4v3.6M2.5 4.8v3.6M0.0 5.0v3.6M-2.5 4.8v3.6M-4.8 4.4v3.6M-6.9 3.6v3.6M-8.7 2.6v3.6M-10.0 1.4v3.6M-10.8 0.1v3.6" stroke="#000" stroke-width=".7" opacity=".6"/><ellipse cy="-2" rx="11" ry="6.2" fill="url(#topp)" stroke="#6A6E75" stroke-width=".6"/><ellipse cy="-2" rx="7.4" ry="4" fill="none" stroke="#777B82" stroke-width=".5"/></g>
+<path d="M380 36H391Q399 38 399 50T391 64H380" fill="url(#nat)" stroke="#D3222F" stroke-width="2.6" stroke-linejoin="round"/><circle cx="380" cy="36" r="2" fill="#A81722"/><circle cx="380" cy="64" r="2" fill="#A81722"/></g>
+<rect x="6" y="6" width="408" height="88" rx="34" fill="none" stroke="#EAB446" stroke-width="2.4"/>
+</svg></div><div id="app" style="display:contents"></div></main><div class="bottom"></div>
+<script src="fragor.js?v=9"></script>
 <script>
 const E=ENKAT,Q=E.fragor.slice(0,10),N=Q.length,$=id=>document.getElementById(id);
 const KEY='enkat-'+E.id,TEST=!E.svarsAdress;
@@ -50,7 +65,7 @@ const MUN=['M11 23q9 13 18 0z','M12 24q8 9 16 0','M13 26h14','M13 29q7-6 14 0','
 function face(i){const s=document.createElement('span');s.style.display='contents';s.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M14 14v3M26 14v3"/><path d="'+MUN[i]+'"/></svg>';return s}
 function render(){
   const s=done?N+1:step(),dir=s<last?'back':'fwd';last=s;busy=false;document.body.classList.toggle('first',s===0);
-  $('puck').style.left=s>N?'calc(100% - 40px)':'calc(16px + (100% - 100px) * '+(s/N)+')';
+  $('puck').style.transform='translate('+(s>N?389:62+283*s/N)+'px,50px)';
   $('rink').setAttribute('aria-valuemax',N);$('rink').setAttribute('aria-valuenow',Math.min(s,N));
   const sl=el('div',{className:'slide '+dir}),h=el('h1',{tabIndex:-1});sl.append(h);
   if(s===0){sl.classList.add('start');h.textContent=E.rubrik;sl.prepend(el('img',{className:'logo',src:'logo.png',alt:'Visby Roma Hockey U12 Team 15',width:680,height:720}));
