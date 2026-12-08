@@ -1,10 +1,10 @@
+/** @OnlyCurrentDoc */
 // Tar emot enkätsvar i ett Google-kalkylark. Se README.md.
 // Kör "installera" en gång. Adminkoden hamnar i fliken Admin.
 var KOL = ['tid', 'enkat', 'id', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
 
 function installera() {
   var p = PropertiesService.getScriptProperties(), ss = SpreadsheetApp.getActiveSpreadsheet();
-  p.setProperty('ark', ss.getId());
   if (!p.getProperty('kod')) p.setProperty('kod', Utilities.getUuid().replace(/-/g, '').slice(0, 12));
   var s = ss.getSheetByName('Svar') || ss.insertSheet('Svar');
   if (s.getLastRow() === 0) s.appendRow(KOL);
@@ -23,8 +23,7 @@ function ut(o) {
 }
 
 function ark() {
-  var id = PropertiesService.getScriptProperties().getProperty('ark');
-  return SpreadsheetApp.openById(id).getSheetByName('Svar');
+  return SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Svar');
 }
 
 function hantera(d) {
