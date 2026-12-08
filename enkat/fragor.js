@@ -4,7 +4,7 @@
 window.ENKAT = {
   id: "vinter-2026-c",
   lag: "Team 15",
-  rubrik: "Vad tycker du om hockeyn?",
+  rubrik: "Halva säsongen! Hur är läget?",
   // Klistra in webbadressen från Google (se README.md). Tom = testläge.
   svarsAdress: "",
   fragor: [
