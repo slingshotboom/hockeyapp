@@ -56,7 +56,7 @@ const KEY='enkat-'+E.id,TEST=!E.svarsAdress;
 const mem={};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]||null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
-let draft=store.get(KEY+'-utkast')||{id:uid(),svar:{}},done=!!store.get(KEY+'-klar'),last=0,busy=false;
+let draft=store.get(KEY+'-utkast')||{id:uid(),svar:{}},done=!!store.get(KEY+'-klar'),last=0;
 const save=()=>store.set(KEY+'-utkast',draft);
 const el=(t,p={},...c)=>{const n=document.createElement(t);for(const k in p)k in n?n[k]=p[k]:n.setAttribute(k,p[k]);n.append(...c);return n};
 const step=()=>Math.min(N,Math.max(0,parseInt(location.hash.slice(1))||0));
@@ -64,7 +64,7 @@ const go=n=>{if(n===step())render();else location.hash=n};
 const MUN=['M11 23q9 13 18 0z','M12 24q8 9 16 0','M13 26h14','M13 29q7-6 14 0','M12 31q8-11 16 0'];
 function face(i){const s=document.createElement('span');s.style.display='contents';s.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M14 14v3M26 14v3"/><path d="'+MUN[i]+'"/></svg>';return s}
 function render(){
-  const s=done?N+1:step(),dir=s<last?'back':'fwd';last=s;busy=false;document.body.classList.toggle('first',s===0);
+  const s=done?N+1:step(),dir=s<last?'back':'fwd';last=s;document.body.classList.toggle('first',s===0);
   $('puck').style.transform='translate('+(s>N?389:62+283*s/N)+'px,50px)';
   $('rink').setAttribute('aria-valuemax',N);$('rink').setAttribute('aria-valuenow',Math.min(s,N));
   const sl=el('div',{className:'slide '+dir}),h=el('h1',{tabIndex:-1});sl.append(h);
@@ -91,10 +91,9 @@ function question(sl,h,q,s){
     const cur=()=>[].concat(draft.svar[k]||[]);
     const paint=()=>[...box.children].forEach((b,i)=>b.setAttribute('aria-pressed',cur().includes(q.val[i])));
     q.val.forEach((v,i)=>{const b=el('button',{className:'opt',onclick(){
-      if(busy)return;
       if(multi){let a=cur();if(a.includes(v))a=a.filter(x=>x!==v);else if(a.length<max)a.push(v);else{hint.textContent='Du har redan valt '+max+'. Tryck på ett val för att ta bort det.';return}
         hint.textContent='Välj upp till '+max+'.';draft.svar[k]=a;save();paint();label()}
-      else{draft.svar[k]=v;save();paint();label();if(s<N){busy=true;setTimeout(()=>{if(step()===s)go(s+1)},300)}}
+      else{draft.svar[k]=v;save();paint();label()}
     }});if(q.typ==='skala')b.append(face(i));b.append(v,el('span',{className:'tick','aria-hidden':'true'},'✓'));box.append(b)});
     paint();sl.append(box);
   }
