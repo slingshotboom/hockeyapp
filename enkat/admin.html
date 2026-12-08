@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Team 15 Enkätsvar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="stil.css">
+<style>
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:24px}
+form{display:flex;flex-direction:column;gap:14px;max-width:380px}
+input{width:100%;min-height:56px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--white)}
+.top{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+section{border-top:2px solid var(--line);padding-top:20px}
+h2{font:700 28px/1.1 var(--display);margin:0}
+section .muted{font-size:16px;margin:4px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(110px,32%) 1fr 92px;gap:12px;align-items:center;margin:8px 0;font-size:16px;line-height:1.2}
+.track{height:22px;background:var(--white);border-radius:4px}.fill{height:100%;background:var(--blue);border-radius:4px}
+.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+blockquote{margin:0 0 10px;padding:12px 16px;background:var(--white);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{.btn,.note{display:none}section{break-inside:avoid}.fill,.track{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div class="note" id="test" hidden>Testläge: visar bara provsvar från den här enheten.</div>
+<main>
+<form id="login" hidden><h1>Enkätsvar</h1><label for="kod">Adminkod</label><input id="kod" type="password" autocomplete="current-password" required><button class="btn">Visa svaren</button><p class="err" id="err" role="alert"></p></form>
+<div id="out" style="display:contents"></div></main>
+<script src="fragor.js"></script>
+<script>
+const E=ENKAT,Q=E.fragor.slice(0,10),$=id=>document.getElementById(id),TEST=!E.svarsAdress;
+const el=(t,p={},...c)=>{const n=Object.assign(document.createElement(t),p);n.append(...c);return n};
+let kod='';
+async function load(){
+  if(TEST){let a=[];try{a=JSON.parse(localStorage.getItem('enkat-'+E.id+'-test'))||[]}catch(e){}return show(a)}
+  const r=await fetch(E.svarsAdress,{method:'POST',body:JSON.stringify({typ:'admin',enkat:E.id,kod})});const j=await r.json();
+  if(!j.ok)throw new Error(j.fel==='last'?'För många försök. Vänta tio minuter och prova igen.':'Fel kod. Prova igen.');
+  show(j.svar);
+}
+const msg=e=>e instanceof TypeError||e instanceof SyntaxError?'Svaren gick inte att hämta. Kolla nätet och prova igen.':e.message;
+function show(rows){
+  $('login').hidden=true;
+  const err=el('p',{className:'err'});
+  const upd=el('button',{className:'btn',onclick:async()=>{upd.disabled=true;try{await load()}catch(e){err.textContent=msg(e);upd.disabled=false}}},'Uppdatera');
+  const out=[el('div',{className:'top'},el('div',{},el('h1',{},rows.length+' svar'),el('p',{className:'muted'},E.lag+': '+E.rubrik)),upd),err];
+  if(!rows.length)out.push(el('p',{},'Inga svar än. Skicka enkätlänken till spelarna.'));
+  else Q.forEach((q,i)=>{
+    const v=rows.map(r=>r['q'+(i+1)]).filter(Boolean).map(String),sec=el('section',{},el('h2',{},(i+1)+'. '+q.text));
+    let info=v.length+' av '+rows.length+' svarade';
+    if(q.typ==='skala'&&v.length){const p=v.map(x=>q.val.indexOf(x)).filter(x=>x>=0).map(x=>5-x);if(p.length)info+='. Snitt '+(p.reduce((a,b)=>a+b,0)/p.length).toFixed(1).replace('.',',')+' av 5'}
+    if(q.typ==='flera')info+='. Upp till '+q.max+' val per spelare';
+    sec.append(el('p',{className:'muted'},info+'.'));
+    if(q.typ==='text')[...v].sort((a,b)=>a.localeCompare(b,'sv')).forEach(t=>sec.append(el('blockquote',{},t)));
+    else{let c=q.val.map(x=>[x,v.filter(y=>y.split(' | ').includes(x)).length]);if(q.typ==='flera')c.sort((a,b)=>b[1]-a[1]);
+      c.forEach(([x,n])=>{const pc=v.length?Math.round(n/v.length*100):0,f=el('div',{className:'fill'});f.style.width=pc+'%';sec.append(el('div',{className:'bar'},el('span',{},x),el('div',{className:'track'},f),el('span',{className:'n'},n+' ('+pc+' %)')))})}
+    out.push(sec)});
+  $('out').replaceChildren(...out);
+}
+$('test').hidden=!TEST;
+if(TEST)load();else $('login').hidden=false;
+$('login').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('err').textContent='';kod=$('kod').value.trim();try{await load()}catch(x){$('err').textContent=msg(x)}b.disabled=false};
+</script></body></html>
