@@ -1,5 +1,5 @@
 /* Visby Romas färger: svart, guld och silver */
-:root{color-scheme:dark;--ice:#000;--white:#1B1C1F;--ink:#fff;--muted:#C5CBD3;--line:#6F7680;--blue:#EDB72E;--on-blue:#000;--pick:#EDB72E;--red:#FF9C92;--gold:#EDB72E;--silver:#C5CBD3;
+:root{color-scheme:dark;--ice:#000;--white:#1B1C1F;--ink:#fff;--muted:#C5CBD3;--line:#6F7680;--blue:#FFC800;--on-blue:#000;--pick:#FFC800;--red:#FF9C92;--gold:#FFC800;--silver:#C5CBD3;
 --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--ice);color:var(--ink);font:500 18px/1.4 var(--body);-webkit-text-size-adjust:100%}
