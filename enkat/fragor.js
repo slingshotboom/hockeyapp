@@ -2,11 +2,11 @@
 // typ: "en" = välj ett svar, "flera" = välj upp till "max" svar, "text" = skriv fritt, "skala" = fem ansikten (bäst först).
 // Byter du ut frågorna: ge enkäten ett nytt id, så blandas inte gamla och nya svar.
 window.ENKAT = {
-  id: "vinter-2026-d",
+  id: "halvtid-2026",
   lag: "Team 15",
   rubrik: "Halva säsongen! Hur är läget?",
   // Klistra in webbadressen från Google (se README.md). Tom = testläge.
-  svarsAdress: "",
+  svarsAdress: "https://script.google.com/macros/s/AKfycbyxHnv6kaeL5YSt3HZYFna2QQaTHCZCfx95ETeLqQlNZOWT22HAejTerwBFeKQFb-QR/exec",
   fragor: [
     { typ: "skala", text: "Hur kul är hockeyn just nu?", val: ["Superkul", "Kul", "Helt okej", "Lite tråkig", "Jättetråkig"] },
     { typ: "flera", max: 2, text: "Vad tycker du att du behöver bli bättre på för att hockey ska bli ännu roligare?", val: ["Åka skridskor", "Driva puck", "Passa", "Skjuta", "Närkamper"] },
