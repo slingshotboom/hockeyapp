@@ -1,5 +1,5 @@
-/* Visby Romas färger: svart, guld och silver */
-:root{color-scheme:dark;--ice:#000;--white:#1B1C1F;--ink:#fff;--muted:#C5CBD3;--line:#6F7680;--blue:#FFC800;--on-blue:#000;--pick:#FFC800;--red:#FF9C92;--gold:#FFC800;--silver:#C5CBD3;
+/* Visby Romas färger: marinblått, guld och isvitt */
+:root{color-scheme:light;--ice:#F3F5F8;--white:#fff;--ink:#0A214C;--muted:#465777;--line:#A9B4C8;--blue:#0A214C;--on-blue:#fff;--red:#B3202C;--gold:#EAB446;--silver:#C3CCDA;
 --display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--ice);color:var(--ink);font:500 18px/1.4 var(--body);-webkit-text-size-adjust:100%}
@@ -8,9 +8,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn{border:0;border-radius:14px;background:var(--blue);color:var(--on-blue);font:700 24px/1 var(--display);min-height:60px;padding:0 26px}
 .btn:disabled{opacity:.6}.btn.quiet{background:none;color:var(--blue)}
-.note{background:var(--silver);color:#000;padding:8px 16px;font-size:15px;text-align:center}
+.note{background:var(--gold);color:var(--ink);padding:8px 16px;font-size:15px;text-align:center}
 .err{color:var(--red);font-weight:600;margin:0}
 .muted{color:var(--muted);margin:0}
-/* ränderna från en hockeystrumpa */
-.stripes{height:22px;flex:none;background:linear-gradient(var(--gold) 0 12px,#000 12px 16px,var(--silver) 16px)}
-::placeholder{color:var(--silver);opacity:.8}
+/* guld och marin sida vid sida */
+.stripes{height:14px;flex:none;background:linear-gradient(90deg,var(--gold) 35%,var(--blue) 35%)}
+::placeholder{color:var(--muted);opacity:1}
